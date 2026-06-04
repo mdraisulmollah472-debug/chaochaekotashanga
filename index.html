@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>একতা সংঘ - লগইন ও ভর্তি ফর্ম</title>
+    <style>
+        /* General Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 650px;
+            margin: 30px auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+        /* Header Style */
+        .club-header {
+            background: #1e3c72;
+            color: #fff;
+            text-align: center;
+            padding: 25px;
+        }
+        .club-header h1 {
+            font-size: 26px;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+        .club-header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Form Layout */
+        .form-box {
+            padding: 30px;
+        }
+        .section-title {
+            font-size: 18px;
+            color: #1e3c72;
+            border-bottom: 2px solid #1e3c72;
+            padding-bottom: 5px;
+            margin: 25px 0 15px 0;
+            font-weight: bold;
+        }
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        /* Inputs & Labels */
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group.row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #1e3c72;
+            box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.15);
+        }
+
+        /* Buttons */
+        .btn-submit {
+            background: #1e3c72;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 13px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin-top: 10px;
+        }
+        .btn-submit:hover {
+            background: #2a5298;
+        }
+
+        /* Toggle text link */
+        .toggle-text {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        .toggle-text a {
+            color: #1e3c72;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .toggle-text a:hover {
+            text-decoration: underline;
+        }
+
+        /* Hidden class for toggle */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="club-header">
+            <h1>একতা সংঘ</h1>
+            <p>ঐক্য, প্রগতি ও সেবা | স্থাপিত: ২০০৫</p>
+        </div>
+
+        <div class="form-box">
+            
+            <!-- ১. লগইন ফর্ম (Login Form) -->
+            <div id="loginSection">
+                <div class="section-title">সদস্য লগইন</div>
+                <form onsubmit="alert('লগইন সফল হয়েছে!'); return false;">
+                    <div class="form-group">
+                        <label for="loginEmail">ইমেইল বা মোবাইল নম্বর</label>
+                        <input type="text" id="loginEmail" placeholder="example@mail.com বা 01XXXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">পাসওয়ার্ড</label>
+                        <input type="password" id="loginPassword" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn-submit">লগইন করুন</button>
+                </form>
+                <div class="toggle-text">
+                    আপনি কি নতুন সদস্য? <a href="#" onclick="toggleForms()">এখানে ভর্তি হোন</a>
+                </div>
+            </div>
+
+            <!-- ২. ভর্তি ফর্ম (Admission Form) -->
+            <div id="admissionSection" class="hidden">
+                <div class="section-title">নতুন সদস্য ভর্তি ফর্ম</div>
+                <form onsubmit="alert('আপনার ভর্তি ফর্মটি সফলভাবে জমা হয়েছে!'); return false;">
+                    
+                    <!-- ব্যক্তিগত তথ্য -->
+                    <div class="form-group row">
+                        <div>
+                            <label for="applicantName">আবেদনকারীর নাম (বাংলায়)</label>
+                            <input type="text" id="applicantName" placeholder="যেমন: মোঃ আব্দুল করিম" required>
+                        </div>
+                        <div>
+                            <label for="applicantNameEng">আবেদনকারীর নাম (English)</label>
+                            <input type="text" id="applicantNameEng" placeholder="যেমন: Md. Abdul Karim" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <div>
+                            <label for="fatherName">পিতার নাম</label>
+                            <input type="text" id="fatherName" required>
+                        </div>
+                        <div>
+                            <label for="motherName">মাতার নাম</label>
+                            <input type="text" id="motherName" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <div>
+                            <label for="dob">জন্ম তারিখ</label>
+                            <input type="date" id="dob" required>
+                        </div>
+                        <div>
+                            <label for="bloodGroup">রক্তের গ্রুপ</label>
+                            <select id="bloodGroup">
+                                <option value="">নির্বাচন করুন</option>
+                                <option value="A+">A+ (এ পজিটিভ)</option>
+                                <option value="A-">A- (এ নেগেটিভ)</option>
+                                <option value="B+">B+ (বি পজিটিভ)</option>
+                                <option value="B-">B- (বি নেগেটিভ)</option>
+                                <option value="O+">O+ (ও পজিটিভ)</option>
+                                <option value="O-">O- (ও নেগেটিভ)</option>
+                                <option value="AB+">AB+ (এবি পজিটিভ)</option>
+                                <option value="AB-">AB- (এবি নেগেটিভ)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- যোগাযোগের তথ্য -->
+                    <div class="form-group row">
+                        <div>
+                            <label for="phoneNum">মোবাইল নম্বর</label>
+                            <input type="tel" id="phoneNum" placeholder="01XXXXXXXXX" required>
+                        </div>
+                        <div>
+                            <label for="emailAddr">ইমেইল (যদি থাকে)</label>
+                            <input type="email" id="emailAddr" placeholder="name@example.com">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">বর্তমান ঠিকানা</label>
+                        <textarea id="address" rows="2" placeholder="গ্রাম/রাস্তা, ডাকঘর, থানা, জেলা" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="occupation">পেশা</label>
+                        <input type="text" id="occupation" placeholder="যেমন: ছাত্র, ব্যবসায়ী, চাকুরিজীবী" required>
+                    </div>
+
+                    <button type="submit" class="btn-submit">ভর্তি ফর্ম জমা দিন</button>
+                </form>
+                <div class="toggle-text">
+                    ইতিমধ্যে সদস্য হয়ে থাকলে— <a href="#" onclick="toggleForms()">এখানে লগইন করুন</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JavaScript to Switch Between Login and Admission -->
+    <script>
+        function toggleForms() {
+            var loginSec = document.getElementById("loginSection");
+            var admissionSec = document.getElementById("admissionSection");
+            
+            if(loginSec.classList.contains("hidden")) {
+                loginSec.classList.remove("hidden");
+                admissionSec.classList.add("hidden");
+            } else {
+                loginSec.classList.add("hidden");
+                admissionSec.classList.remove("hidden");
+            }
+        }
+    </script>
+
+</body>
+</html>
